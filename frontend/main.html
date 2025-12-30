@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's Cube Solver | Glass UI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div id="ui-container">
+        <div id="header" class="panel">
+            <h1>Rubik's Solver</h1>
+            <div class="stat-row"> <span>Move Count</span> <span id="moveCount" class="stat-val">0</span> </div>
+            <div class="stat-row"> <span>Cube State</span> <span id="status" class="stat-val" style="color: var(--success)">SOLVED</span> </div>
+            
+            <div class="highlight-box"> 
+                <span style="font-size: 10px; font-weight: 700; color: var(--text-muted);">LAST ACTION</span> 
+                <span id="last-move-val" class="stat-val" style="font-size: 20px;">-</span> 
+            </div>
+
+            <div id="move-log"></div> 
+        </div>
+
+        <div id="orientation-panel" class="panel">
+            <div class="panel-label">Orientation</div>
+            <div class="ori-row"> <span>FRONT</span> <div id="dot-F" class="color-dot" style="margin-left:auto;"></div> <span id="txt-F" style="width:45px; text-align:right;">Green</span> </div>
+            <div class="ori-row"> <span>TOP</span> <div id="dot-U" class="color-dot" style="margin-left:auto;"></div> <span id="txt-U" style="width:45px; text-align:right;">White</span> </div>
+        </div>
+
+        <div id="flip-controls" class="panel">
+            <span class="flip-label">Snap View</span>
+        </div>
+
+        <div id="utils">
+            <button id="btn-retry-scramble">Retry Scramble</button>
+            <button id="btn-webcam"> Scan</button>
+            <button id="btn-scramble"> Scramble</button>
+            <button id="btn-reset"> Reset</button>
+            <button id="btn-solve"> Solve</button>
+        </div>
+
+        <div id="controls-wrapper">
+            <div class="control-group panel">
+                <span>Clockwise</span>
+                <button class="btn-move" data-move="L" data-dir="1">L</button>
+                <button class="btn-move" data-move="U" data-dir="1">U</button>
+                <button class="btn-move" data-move="R" data-dir="1">R</button>
+                <button class="btn-move" data-move="F" data-dir="1">F</button>
+                <button class="btn-move" data-move="D" data-dir="1">D</button>
+                <button class="btn-move" data-move="B" data-dir="1">B</button>
+            </div>
+            <div class="control-group panel">
+                <span>Counter-CW</span>
+                <button class="btn-move" data-move="L" data-dir="-1">L'</button>
+                <button class="btn-move" data-move="U" data-dir="-1">U'</button>
+                <button class="btn-move" data-move="R" data-dir="-1">R'</button>
+                <button class="btn-move" data-move="F" data-dir="-1">F'</button>
+                <button class="btn-move" data-move="D" data-dir="-1">D'</button>
+                <button class="btn-move" data-move="B" data-dir="-1">B'</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

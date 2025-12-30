@@ -1,0 +1,23 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# PyInstaller / Bundling clutter
+build/
+dist/
+*.spec
+
+# Local environment files
+.env
+venv/
+env/
+
+# IDE files (VS Code, PyCharm)
+.vscode/
+.idea/
